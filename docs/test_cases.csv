@@ -1,0 +1,19 @@
+ID,Area,Test case,Steps,Expected result,Priority,Automated by
+TC-01,Account,Register and log in,Register with valid details; log in; open profile,Profile shows the same email and role user,High,test_register_login_and_read_profile
+TC-02,Account,Password length limits,"Register with 7, 8, 128 and 129 characters",7 and 129 rejected; 8 and 128 accepted,High,test_invalid_registration_is_rejected; test_password_length_boundaries_are_accepted
+TC-03,Account,Duplicate email in another case,Register an existing email in capitals,409,Medium,test_email_is_unique_ignoring_case
+TC-04,Security,Self-assigned admin role,Register with role=admin in the body,Account is created as a normal user,High,test_client_cannot_choose_the_admin_role
+TC-05,Security,Forged token,Change the role inside a token and send it,401,High,test_bad_tokens_are_rejected
+TC-06,Security,Admin actions as a normal user,"Create, edit, delete and add seats as a user",403 each time,High,test_only_admins_can_change_events
+TC-07,Events,Unique event code,Create a second event with the same code in lower case,409,High,test_event_code_is_unique_ignoring_case
+TC-08,Events,Delete an event with bookings,Book an event; delete it as admin,409 and event remains,High,test_event_with_bookings_cannot_be_deleted
+TC-09,Search,Combined filters,"Filter by name, venue, category, price and date together",Only events matching every filter,Medium,test_search_combines_filters
+TC-10,Booking,Book and cancel,Book 2 of 5 seats; cancel,Seats go 5 to 3 to 5,High,test_book_then_cancel_returns_the_seats
+TC-11,Booking,Ticket count limits,"Book 0, 1, 5 and 6 of 5 seats",1 and 5 accepted; 0 and 6 rejected,High,test_ticket_count_boundaries
+TC-12,Booking,Overselling,12 parallel requests for 3 seats,Exactly 3 succeed,High,test_last_seats_are_never_oversold
+TC-13,Booking,Price change after booking,Book; admin raises the price,Booking total does not change,High,test_price_is_fixed_at_booking_time
+TC-14,Booking,Another user's booking,Cancel someone else's booking,403,High,test_bookings_are_private
+TC-15,Web,Full customer journey,Register; search; book; cancel in the browser,Each step shows the right confirmation,High,test_new_user_registers_books_and_cancels
+TC-16,Web,Seats sold while deciding,Open the dialog; another user buys the last seat; confirm,Clear sold-out message,Medium,test_seats_sold_while_the_dialog_is_open
+TC-17,Web,Keyboard use,Open the dialog; press Escape,Dialog closes and focus returns to the button,Medium,test_dialog_works_with_the_keyboard
+TC-18,Web,Phone layout,Open events at 360 px wide,No sideways scrolling,Medium,test_no_sideways_scrolling_on_a_phone
